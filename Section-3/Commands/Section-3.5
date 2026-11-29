@@ -1,0 +1,8 @@
+docker exec resourcemanager sh -c "echo 'for i in 1 2 3 4 5 6; do echo Processing data batch $i...; sleep 10; done' > /tmp/batch_job.sh"
+docker exec resourcemanager yarn org.apache.hadoop.yarn.applications.distributedshell.Client -jar /opt/hadoop/share/hadoop/yarn/hadoop-yarn-applications-distributedshell-3.4.3.jar \ 
+   -shell_command "sleep" \ 
+   -shell_args "60" \ 
+   -num_containers 4 \ 
+   -container_memory 1024
+
+   
