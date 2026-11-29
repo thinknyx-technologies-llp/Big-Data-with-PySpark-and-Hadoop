@@ -1,0 +1,8 @@
+pyspark  
+df = spark.read.csv("hdfs://localhost:9000/shopsphere/raw/sales/shopsphere_black_friday.csv", header=True, inferSchema=True)  
+df.show(5)  
+df.printSchema()  
+df.write.parquet("hdfs://localhost:9000/shopsphere/processed/sales_parquet", mode="overwrite")  
+docker exec namenode hdfs dfs -chmod -R 777 /shopsphere 
+exit()  
+docker exec namenode hdfs dfs -ls /shopsphere/processed/sales_parquet  
