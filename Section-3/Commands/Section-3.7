@@ -1,0 +1,10 @@
+docker compose up -d --scale datanode=3 
+docker ps 
+docker exec namenode hdfs dfs -setrep -w 3 /shopsphere/raw/sales/shopsphere_black_friday.csv 
+docker exec namenode hdfs fsck /shopsphere/raw/sales/shopsphere_black_friday.csv -files -blocks -locations 
+docker stop section-2-datanode-3 
+docker exec namenode hdfs dfsadmin -report 
+docker exec namenode hdfs dfs -tail /shopsphere/raw/sales/shopsphere_black_friday.csv 
+docker exec namenode hdfs dfs -cat /shopsphere/raw/sales/shopsphere_black_friday.csv | wc -l 
+docker compose up -d --scale datanode=3 
+docker exec namenode hdfs dfsadmin -report 
