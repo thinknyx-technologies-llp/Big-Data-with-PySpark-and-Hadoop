@@ -1,0 +1,8 @@
+sudo apt update 
+sudo apt install -y default-jre python3-pip python3-venv
+python3 -m venv spark-env 
+source pyspark-env/bin/activate
+pip install pyspark
+pyspark
+spark.version
+exit()
