@@ -1,0 +1,7 @@
+python3 generate_data.py
+ls -lh shopsphere_black_friday.csv
+docker exec namenode hdfs dfs -mkdir -p /shopsphere/raw/sales
+docker exec namenode hdfs dfs -mkdir -p /shopsphere/raw/sales
+docker cp shopsphere_black_friday.csv namenode:/tmp/shopsphere_black_friday.csv
+docker cp shopsphere_black_friday.csv namenode:/tmp/shopsphere_black_friday.csv
+docker exec namenode hdfs dfs -ls /shopsphere/raw/sales/
