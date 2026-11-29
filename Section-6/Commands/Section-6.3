@@ -1,0 +1,25 @@
+pip install kaggle 
+  
+scp -i "pyspark-key.pem" kaggle.json ubuntu@ip:~ 
+
+ls –l 
+
+mkdir -p ~/.kaggle - creates the hidden folder 
+mv kaggle.json ~/.kaggle/ - move the kaggle.json to the .kaggle folder 
+chmod 600 ~/.kaggle/kaggle.json - give the folder readonly access  
+
+ls –l 
+
+sudo apt install unzip -y 
+unzip ecommerce-behavior-data-from-multi-category-store.zip 
+ls –l 
+
+hdfs dfs -mkdir -p /capstone_project/raw_data/ecommerce_logs 
+  
+~/hadoop/bin/hdfs dfs -mkdir -p /capstone_project/raw_data/ecommerce_log 
+
+~/hadoop/bin/hdfs dfs -put *.csv so that both the files are loaded to hdfs /capstone_project/raw_data/ecommerce_logs/ 
+ 
+~/hadoop/bin/hdfs dfs -mkdir -p /capstone_project/raw_data/ecommerce_log 
+
+~/hadoop/bin/hdfs dfs -ls /capstone_project/raw_data/ecommerce_logs/
