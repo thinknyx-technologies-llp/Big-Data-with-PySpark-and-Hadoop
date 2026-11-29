@@ -20,3 +20,20 @@ wget https://archive.apache.org/dist/hadoop/common/hadoop-3.3.6/hadoop-3.3.6.tar
  
 tar -xzvf hadoop-3.3.6.tar.gz 
 mv hadoop-3.3.6 hadoop
+
+
+mkdir  -p  ~/hadoop_data 
+~/hadoop/bin/hdfs namenode -format 
+ 
+
+~/hadoop/sbin/start-dfs.sh 
+~/hadoop/sbin/start-yarn.sh 
+ 
+jps 
+ 
+
+cd ~ 
+wget https://archive.apache.org/dist/spark/spark-3.5.0/spark-3.5.0-bin-hadoop3.tgz 
+ 
+tar -xzvf spark-3.5.0-bin-hadoop3.tgz 
+mv spark-3.5.0-bin-hadoop3 spark 
