@@ -1,0 +1,9 @@
+spark-submit \ 
+  --master yarn \ 
+  --deploy-mode cluster \ 
+  --executor-memory 4G \ 
+  --num-executors 5 \ 
+  my_etl_pipeline.py
+
+spark-submit --master "local[*]" shopsphere_etl.py
+docker exec namenode hdfs dfs -ls /shopsphere/reports/daily_revenue
