@@ -1,0 +1,22 @@
+mkdir capstone_project 
+cd capstone_project 
+
+sudo apt update && sudo apt install python3-venv -y 
+
+python3 -m venv capstone_env 
+
+source capstone_env/bin/activate 
+
+sudo apt install openjdk-11-jdk –y 
+
+java -version 
+ 
+ssh-keygen -t rsa -P '' -f ~/.ssh/id_rsa 
+cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys 
+chmod 0600 ~/.ssh/authorized_keys 
+
+cd ~ 
+wget https://archive.apache.org/dist/hadoop/common/hadoop-3.3.6/hadoop-3.3.6.tar.gz 
+ 
+tar -xzvf hadoop-3.3.6.tar.gz 
+mv hadoop-3.3.6 hadoop
