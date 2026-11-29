@@ -1,0 +1,11 @@
+ hdfs dfs -rm -r /shopsphere/raw
+ docker exec namenode hdfs dfsadmin -allowSnapshot /shopsphere/raw 
+ docker exec namenode hdfs dfs -createSnapshot /shopsphere/raw snapshot_pre_processing
+ docker exec namenode hdfs dfs -ls /shopsphere/raw/.snapshot/snapshot_pre_processing/sales 
+ docker exec namenode hdfs dfs -rm -skipTrash /shopsphere/raw/sales/shopsphere_black_friday.csv
+ docker exec namenode hdfs dfs -cp /shopsphere/raw/.snapshot/snapshot_pre_processing/sales/shopsphere_black_friday.csv /shopsphere/raw/sales/
+ docker exec namenode ls -lh /tmp/hadoop-hadoop/dfs/name/current
+ docker exec namenode hdfs dfsadmin -safemode enter 
+docker exec namenode hdfs dfsadmin -saveNamespace 
+docker exec namenode hdfs dfsadmin -safemode leave
+docker exec namenode ls -lh /tmp/hadoop-hadoop/dfs/name/current
